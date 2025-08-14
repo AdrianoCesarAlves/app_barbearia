@@ -1,0 +1,12 @@
+{
+  "name": "barbearia-site",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "serve public",
+    "zip": "zip -r barbearia-deploy.zip public src firebase-config.js firestore.rules package.json README.md"
+  },
+  "dependencies": {
+    "firebase": "^12.1.0"
+  }
+}

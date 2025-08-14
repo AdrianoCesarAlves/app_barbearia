@@ -1,0 +1,32 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Users collection: a user can read/write only their document,
+    // but barbeiros can read all appointments (via rules on appointments).
+    match /users/{userId} {
+      allow create: if request.auth != null && request.auth.uid == userId;
+      allow read, update, delete: if request.auth != null && request.auth.uid == userId;
+    }
+
+    // Appointments:
+    // - Clients can create appointments and read their own appointments.
+    // - Barbers (users with role == 'barbeiro') can read appointments.
+    match /appointments/{apptId} {
+      allow create: if request.auth != null && request.resource.data.clientId == request.auth.uid;
+      allow read: if request.auth != null && (
+        resource.data.clientId == request.auth.uid ||
+        // allow if requester is a barber
+        exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+          get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'barbeiro'
+      );
+      allow update, delete: if request.auth != null && (
+        // barber can update (confirm/cancel)
+        exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+          get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'barbeiro' ||
+        // or the client who created it can delete/cancel
+        resource.data.clientId == request.auth.uid
+      );
+    }
+  }
+}

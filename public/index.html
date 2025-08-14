@@ -1,0 +1,37 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Barbearia - Agendamento</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <strong>Barbearia</strong>
+    <nav>
+      <a class="btn" href="login.html">Entrar / Cadastrar</a>
+    </nav>
+  </header>
+  <main class="container">
+    <h2>Agende com facilidade</h2>
+    <p>Área do cliente — interface otimizada para celular.</p>
+    <div id="booking-area" class="card">
+      <p id="welcome">Carregando...</p>
+      <div id="auth-actions"></div>
+      <div id="booking-controls" style="display:none">
+        <label>Escolha a data:
+          <input id="date" type="date">
+        </label>
+        <div style="height:8px"></div>
+        <div class="times" id="times"></div>
+        <div style="height:12px"></div>
+        <button id="book" class="btn">Agendar</button>
+      </div>
+      <div id="my-appointments"></div>
+    </div>
+  </main>
+  <script type="module" src="../src/auth.js"></script>
+  <script type="module" src="../src/booking.js"></script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Login - Barbearia</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="container">
+    <h2>Login / Cadastrar</h2>
+    <div class="card">
+      <label>Email<br><input id="email" type="email"></label><br><br>
+      <label>Senha<br><input id="password" type="password"></label><br><br>
+      <label>Sou:<br>
+        <select id="role">
+          <option value="cliente">Cliente</option>
+          <option value="barbeiro">Barbeiro</option>
+        </select>
+      </label><br><br>
+      <button id="signup" class="btn">Cadastrar</button>
+      <button id="login" class="btn" style="background:#444;margin-left:8px">Entrar</button>
+      <div style="height:8px"></div>
+      <div id="msg"></div>
+    </div>
+    <p style="margin-top:12px"><a href="index.html">Voltar</a></p>
+  </main>
+  <script type="module" src="../src/auth.js"></script>
+</body>
+</html>
